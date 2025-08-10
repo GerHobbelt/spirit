@@ -31,7 +31,7 @@ namespace boost { namespace spirit { namespace detail
         template <typename Value>
         class node_iterator;
 
-        void free();
+        void dispose();
         void copy(list const& other);
         void default_construct();
 
@@ -131,7 +131,7 @@ namespace boost { namespace spirit { namespace detail
         void construct(Iterator f, Iterator l);
 
         void swap(fast_string& other);
-        void free();
+        void dispose();
         void copy(fast_string const& other);
         void initialize();
 

@@ -581,7 +581,7 @@ namespace boost { namespace spirit
 
         type::info get_type() const;
         void set_type(type::info);
-        void free();
+        void dispose();
         void copy(const_reference);
 
         union {

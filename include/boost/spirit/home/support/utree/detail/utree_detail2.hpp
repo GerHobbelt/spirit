@@ -113,7 +113,7 @@ namespace boost { namespace spirit { namespace detail
         std::swap(*this, other);
     }
 
-    inline void fast_string::free()
+    inline void fast_string::dispose()
     {
         if (is_heap_allocated())
         {
@@ -263,7 +263,7 @@ namespace boost { namespace spirit { namespace detail
     template <typename Value>
     Value list::node_iterator<boost::reference_wrapper<Value> >::nil_node = Value();
 
-    inline void list::free()
+    inline void list::dispose()
     {
         node* p = first;
         while (p != 0)
@@ -843,14 +843,14 @@ namespace boost { namespace spirit
 
     inline utree::~utree()
     {
-        free();
+        dispose();
     }
 
     inline utree& utree::operator=(utree const& other)
     {
         if (this != &other)
         {
-            free();
+            dispose();
             copy(other);
         }
         return *this;
@@ -858,14 +858,14 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(nil_type)
     {
-        free();
+        dispose();
         set_type(type::nil_type);
         return *this;
     }
 
     inline utree& utree::operator=(bool b_)
     {
-        free();
+        dispose();
         b = b_;
         set_type(type::bool_type);
         return *this;
@@ -874,7 +874,7 @@ namespace boost { namespace spirit
     inline utree& utree::operator=(char c)
     {
         // char constructs a single element string
-        free();
+        dispose();
         s.construct(&c, &c+1);
         set_type(type::string_type);
         return *this;
@@ -882,7 +882,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(unsigned int i_)
     {
-        free();
+        dispose();
         i = i_;
         set_type(type::int_type);
         return *this;
@@ -890,7 +890,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(int i_)
     {
-        free();
+        dispose();
         i = i_;
         set_type(type::int_type);
         return *this;
@@ -898,7 +898,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(double d_)
     {
-        free();
+        dispose();
         d = d_;
         set_type(type::double_type);
         return *this;
@@ -906,7 +906,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(char const* s_)
     {
-        free();
+        dispose();
         s.construct(s_, s_ + strlen(s_));
         set_type(type::string_type);
         return *this;
@@ -914,7 +914,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(std::string const& s_)
     {
-        free();
+        dispose();
         s.construct(s_.begin(), s_.end());
         set_type(type::string_type);
         return *this;
@@ -923,7 +923,7 @@ namespace boost { namespace spirit
     template <typename Base, utree_type::info type_>
     inline utree& utree::operator=(basic_string<Base, type_> const& bin)
     {
-        free();
+        dispose();
         s.construct(bin.begin(), bin.end());
         set_type(type_);
         return *this;
@@ -931,7 +931,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(boost::reference_wrapper<utree> ref)
     {
-        free();
+        dispose();
         p = ref.get_pointer();
         set_type(type::reference_type);
         return *this;
@@ -939,7 +939,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(any_ptr const& p_)
     {
-        free();
+        dispose();
         v.p = p_.p;
         v.i = p_.i;
         set_type(type::any_type);
@@ -948,7 +948,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(function_base const& pf_)
     {
-        free();
+        dispose();
         pf = pf_.clone();
         set_type(type::function_type);
         return *this;
@@ -956,7 +956,7 @@ namespace boost { namespace spirit
 
     inline utree& utree::operator=(function_base* pf_)
     {
-        free();
+        dispose();
         pf = pf_;
         set_type(type::function_type);
         return *this;
@@ -965,7 +965,7 @@ namespace boost { namespace spirit
     template <typename Iter>
     inline utree& utree::operator=(boost::iterator_range<Iter> r)
     {
-        free();
+        dispose();
         assign(r.begin(), r.end());
         return *this;
     }
@@ -1099,7 +1099,7 @@ namespace boost { namespace spirit
             return p->clear();
 
         // clear will always make this an invalid type
-        free();
+        dispose();
         set_type(type::invalid_type);
     }
 
@@ -1431,17 +1431,17 @@ namespace boost { namespace spirit
         }
     }
 
-    inline void utree::free()
+    inline void utree::dispose()
     {
         switch (get_type())
         {
             case type::binary_type:
             case type::symbol_type:
             case type::string_type:
-                s.free();
+                s.dispose();
                 break;
             case type::list_type:
-                l.free();
+                l.dispose();
                 break;
             case type::function_type:
                 delete pf;
